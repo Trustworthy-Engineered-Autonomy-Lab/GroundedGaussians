@@ -1,3 +1,7 @@
+> **GroundedGaussians (gsplat Fork — Undergraduate Realization Thesis, Dec 2026):** This repository is my fork of [nerfstudio-project/gsplat](https://github.com/nerfstudio-project/gsplat) developed for **GroundedGaussians** as part of my undergraduate realization thesis (December 2026). Compared to upstream `gsplat`, the major modifications live in `examples/` and add track-aware training losses, evaluation metrics, and dataset/tooling support: (1) differentiable soft HSV track masking (`soft_orange_mask_torch`) with a Soft Dice track loss (`track_dice_loss`, unused functionality) and `Track Dice` evaluation in `examples/simple_trainer.py`; (2) a differentiable C1 cubic B-spline centerline fitting and exact Bernstein Gram-matrix integrated L2 curve loss/metric (`spline_loss` and `eval_spline_err`, supporting row-scan and geodesic skeleton centerline extraction via `examples/spline_fit.py`); (3) a differentiable Cross-Track Error loss (`examples/cte_loss.py`) alongside `vision_cte.csv` label loading and `SIMPLE_RADIAL_FISHEYE` camera distortion support in `examples/datasets/colmap.py`; and (4) GroundedGaussians trainer defaults (`sh_degree=1`, `packed=True`), distributed `sparse_grad` guardrails, CLI override logging, and `uv`-managed CUDA 13.0 dependency configs (`examples/pyproject.toml`, `examples/uv.lock`, `examples/constraints.txt`).
+
+---
+
 # gsplat
 
 [![Core Tests.](https://github.com/nerfstudio-project/gsplat/actions/workflows/core_tests.yml/badge.svg?branch=main)](https://github.com/nerfstudio-project/gsplat/actions/workflows/core_tests.yml)
